@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Authentication - Arogya Medical Center{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/premium-enhancements.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        main {
+            flex: 1;
+        }
+        
+        .auth-top-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            color: white;
+        }
+        
+        .auth-top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .auth-top-bar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .auth-top-bar a:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Top Bar -->
+    <div class="auth-top-bar">
+        <div class="container">
+            <div>
+                <a href="{% if user.is_authenticated %}{% url 'hospital_system:home' %}{% else %}{% url 'hospital_system:landing' %}{% endif %}">
+                    <i class="fas fa-hospital"></i> the Arogya Medical Center
+                </a>
+            </div>
+            <div>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'hospital_system:logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'hospital_system:landing' %}">Back</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>the Arogya Medical Center</h3>
+                    <p>Providing excellence in healthcare with cutting-edge technology and dedicated medical professionals.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        {% if user.is_authenticated %}
+                            <li><a href="{% url 'hospital_system:home' %}">Home</a></li>
+                            <li><a href="{% url 'hospital_system:departments' %}">Departments</a></li>
+                            <li><a href="{% url 'hospital_system:doctors' %}">Doctors</a></li>
+                            <li><a href="{% url 'hospital_system:services' %}">Services</a></li>
+                        {% else %}
+                            <li><a href="{% url 'hospital_system:landing' %}">Back to Login</a></li>
+                            <li><a href="{% url 'hospital_system:contact' %}">Contact</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    {% if hospital %}
+                        <p><i class="fas fa-phone"></i> {{ hospital.phone }}</p>
+                        <p><i class="fas fa-envelope"></i> {{ hospital.email }}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> {{ hospital.location }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 the Arogya Medical Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
